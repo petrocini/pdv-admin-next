@@ -1,0 +1,20 @@
+{
+  // Enable inline suggestions from the editor and Copilot
+  "editor.inlineSuggest.enabled": true,
+  "github.copilot.inlineSuggest.enable": true,
+
+  // Editor behavior
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.formatOnSave": true,
+
+  // ESLint integration
+  "eslint.validate": ["javascript", "javascriptreact"],
+  "eslint.packageManager": "npm",
+
+  // Copilot enablement per language (extension-specific setting)
+  "github.copilot.enable": {
+    "*": true,
+    "javascript": true,
+    "javascriptreact": true
+  }
+}
