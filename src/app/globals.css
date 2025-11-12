@@ -3,6 +3,12 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Brand colors */
+  --brand-primary: #6D4C41;
+  --brand-secondary: #A1887F;
+  --brand-accent: #D32F2F;
+  --brand-cream: #F5F5DC;
+  --churro-bg: #EFEBE9;
 }
 
 @theme inline {

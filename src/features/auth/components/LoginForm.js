@@ -43,7 +43,11 @@ export function LoginForm() {
                 <form onSubmit={handleSubmit} className="space-y-5">
 
                     {error && (
-                        <div className="p-3 bg-brand-accent/10 border border-brand-accent text-brand-accent rounded-lg text-sm font-medium">
+                        <div
+                            role="alert"
+                            aria-live="assertive"
+                            className="p-3 bg-brand-accent/10 border border-brand-accent text-brand-accent rounded-lg text-sm font-medium"
+                        >
                             {error}
                         </div>
                     )}
@@ -91,19 +95,24 @@ export function LoginForm() {
                     </div>
 
                     <div className="text-right">
-                        <a href="#" className="text-sm font-medium text-brand-secondary hover:text-brand-primary hover:underline transition-colors">
+                        <button
+                            type="button"
+                            onClick={() => router.push('/forgot-password')}
+                            className="text-sm font-medium text-brand-secondary hover:text-brand-primary hover:underline transition-colors"
+                        >
                             Esqueceu sua senha?
-                        </a>
+                        </button>
                     </div>
 
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm 
-                       font-semibold text-white bg-brand-primary 
-                       hover:bg-brand-primary/90 
-                       focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-primary
-                       transition-all duration-300 ease-in-out
+                        aria-busy={loading}
+                        className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm \
+                       font-semibold text-white bg-brand-primary \
+                       hover:bg-brand-primary/90 \
+                       focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-primary\
+                       transition-all duration-300 ease-in-out\
                        disabled:opacity-75 disabled:cursor-not-allowed"
                     >
                         {loading ? 'Entrando...' : 'Entrar'}
