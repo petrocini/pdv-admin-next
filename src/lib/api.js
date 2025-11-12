@@ -26,3 +26,17 @@ api.interceptors.request.use(
         return Promise.reject(error);
     }
 );
+
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        const status = error?.response?.status;
+        if (status === 401) {
+            if (typeof window !== 'undefined') {
+                localStorage.removeItem('authToken');
+                window.location.href = '/login';
+            }
+        }
+        return Promise.reject(error);
+    }
+);

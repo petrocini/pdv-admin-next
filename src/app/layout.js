@@ -1,18 +1,18 @@
-import { Rubik, Pacifico } from 'next/font/google'; // 1. Importe as fontes
+import { Rubik, Pacifico } from 'next/font/google';
 import './globals.css';
+import Shell from '@/features/navigation/Shell';
 
-// 2. Configure as fontes
 const rubik = Rubik({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-rubik', // 3. Define a variável CSS
+  variable: '--font-rubik',
 });
 
 const pacifico = Pacifico({
   subsets: ['latin'],
   weight: '400',
   display: 'swap',
-  variable: '--font-pacifico', // 3. Define a variável CSS
+  variable: '--font-pacifico',
 });
 
 export const metadata = {
@@ -22,9 +22,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    // 4. Aplica as variáveis na tag <html>
     <html lang="pt-br" className={`${rubik.variable} ${pacifico.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Shell>{children}</Shell>
+      </body>
     </html>
   );
 }
